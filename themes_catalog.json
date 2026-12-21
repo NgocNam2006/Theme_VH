@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T13:37:20Z",
+  "updatedAt": "2026-12-21T14:04:42Z",
   "repo": "NgocNam2006/Theme_VH",
   "themes": [
     {
@@ -16,6 +16,191 @@
       "isPro": true,
       "previewUrl": "",
       "downloadUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/themes/hyperos-vn-pack.mtz"
+    },
+    {
+      "id": "dusk-round-hyperos",
+      "name": "DuskRound HyperOS",
+      "author": "mcxiaochenn",
+      "categories": [
+        "HyperOS",
+        "Nổi bật",
+        "Tối giản"
+      ],
+      "sizeMb": 10.45,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/dusk-round-hyperos.png",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/dusk-round-hyperos.mtz"
+    },
+    {
+      "id": "clockkit-pro-hyperos3",
+      "name": "ClockKit Pro HyperOS 3",
+      "author": "minhtiencr123",
+      "categories": [
+        "HyperOS",
+        "Nổi bật",
+        "iOS"
+      ],
+      "sizeMb": 9.04,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/clockkit-pro-hyperos3.png",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/clockkit-pro-hyperos3.mtz"
+    },
+    {
+      "id": "pure-light-rain",
+      "name": "Pure Mưa Nhẹ (轻雨)",
+      "author": "lrhtony",
+      "categories": [
+        "HyperOS",
+        "Tối giản"
+      ],
+      "sizeMb": 19.96,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/pure-light-rain.jpg",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/pure-light-rain.mtz"
+    },
+    {
+      "id": "miui-monet-lite",
+      "name": "MIUI Monet Lite",
+      "author": "MIUI-Monet",
+      "categories": [
+        "HyperOS",
+        "Nổi bật",
+        "Tối giản"
+      ],
+      "sizeMb": 4.46,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/miui-monet-lite.png",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/miui-monet-lite.mtz"
+    },
+    {
+      "id": "material-you-hyper",
+      "name": "Material You VN",
+      "author": "ToxesFoxes",
+      "categories": [
+        "HyperOS",
+        "Tối giản"
+      ],
+      "sizeMb": 8.08,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/material-you-hyper.png",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/material-you-hyper.mtz"
+    },
+    {
+      "id": "win10-cyber",
+      "name": "Windows 10 Cyber",
+      "author": "ToxesFoxes",
+      "categories": [
+        "Cyberpunk",
+        "Dark"
+      ],
+      "sizeMb": 11.73,
+      "isPro": true,
+      "previewUrl": "",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/win10-cyber.mtz"
+    },
+    {
+      "id": "paper-ui",
+      "name": "Paper UI Minimal",
+      "author": "elmokhtarmchich",
+      "categories": [
+        "Tối giản",
+        "Nổi bật"
+      ],
+      "sizeMb": 7.65,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/paper-ui.jpg",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/paper-ui.mtz"
+    },
+    {
+      "id": "meet-little-tree",
+      "name": "Gặp Cây Nhỏ (遇见小树)",
+      "author": "imShowhey",
+      "categories": [
+        "HyperOS",
+        "Tối giản"
+      ],
+      "sizeMb": 18.7,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/meet-little-tree.jpg",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/meet-little-tree.mtz"
+    },
+    {
+      "id": "black-android-dark",
+      "name": "Black Android Dark",
+      "author": "miuiandroid",
+      "categories": [
+        "Dark",
+        "Cyberpunk"
+      ],
+      "sizeMb": 10.38,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/black-android-dark.png",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/black-android-dark.mtz"
+    },
+    {
+      "id": "compilate-pro",
+      "name": "Compilate Dark Pro",
+      "author": "sebasroldanm",
+      "categories": [
+        "Dark",
+        "Nổi bật"
+      ],
+      "sizeMb": 22.91,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/compilate-pro.jpg",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/compilate-pro.mtz"
+    },
+    {
+      "id": "clockkit-pro-classic",
+      "name": "ClockKit Pro Classic",
+      "author": "minhtiencr123",
+      "categories": [
+        "iOS",
+        "HyperOS"
+      ],
+      "sizeMb": 9.03,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/clockkit-pro-classic.png",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/clockkit-pro-classic.mtz"
+    },
+    {
+      "id": "pingfang-sfpro-ios",
+      "name": "iOS PingFang SF Pro",
+      "author": "Cheney34",
+      "categories": [
+        "iOS",
+        "Nổi bật"
+      ],
+      "sizeMb": 21.74,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/pingfang-sfpro-ios.jpg",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/pingfang-sfpro-ios.mtz"
+    },
+    {
+      "id": "lxgw-wenkai-style",
+      "name": "LXGW WenKai Minimal",
+      "author": "zhangswings",
+      "categories": [
+        "Tối giản",
+        "HyperOS"
+      ],
+      "sizeMb": 13.32,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/lxgw-wenkai-style.jpg",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/lxgw-wenkai-style.mtz"
+    },
+    {
+      "id": "smiley-sans-cyber",
+      "name": "SmileySans Cyber",
+      "author": "zhangswings",
+      "categories": [
+        "Cyberpunk",
+        "HyperOS"
+      ],
+      "sizeMb": 2.54,
+      "isPro": true,
+      "previewUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/previews/smiley-sans-cyber.jpg",
+      "downloadUrl": "https://github.com/NgocNam2006/Theme_VH/releases/download/themes-library/smiley-sans-cyber.mtz"
     }
   ]
 }
