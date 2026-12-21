@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T13:37:20Z",
+  "repo": "NgocNam2006/Theme_VH",
+  "themes": [
+    {
+      "id": "hyperos-vn-pack",
+      "name": "HyperOS Việt Hoá Chuẩn",
+      "author": "Tsuka @ 2026",
+      "categories": [
+        "HyperOS",
+        "Nổi bật",
+        "Tối giản"
+      ],
+      "sizeMb": 0.66,
+      "isPro": true,
+      "previewUrl": "",
+      "downloadUrl": "https://raw.githubusercontent.com/NgocNam2006/Theme_VH/main/themes/hyperos-vn-pack.mtz"
+    }
+  ]
+}
