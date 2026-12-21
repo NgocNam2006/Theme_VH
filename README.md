@@ -56,7 +56,7 @@ Quy trình tự động hoá khép kín ngay tại tab **Việt hoá**:
 - [x] Bộ máy Việt hoá `.mtz` / `.bak`, Bộ lọc Morph & 86 gói hệ thống HyperOS + SoftGlass
 - [x] Tối ưu áp dụng ổn định trên HyperOS gốc (khắc phục lỗi `downloadRight` & `server is down`)
 - [x] Giao diện Cyberpunk, Cập nhật OTA trong app & Nhật ký lỗi chẩn đoán
-- [ ] Hoàn thiện CI/CD Release & phát hành bản cài đặt chính thức đầu tiên
+- [x] Hoàn thiện CI/CD Release & phát hành bản cài đặt chính thức đầu tiên
 - [ ] Kho Thư viện Theme đã Việt hoá sẵn (lưu trữ trực tiếp tại kho lưu trữ này)
 
 ---
