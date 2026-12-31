@@ -1,0 +1,277 @@
+/* =========================================================================
+   HIỆU ỨNG VÀO TRANG & HIỆU ỨNG KHI LƯỚT XUỐNG (KIỂU GAMEHUB) — v3
+   1. Hero entrance: nền lưới fade + settle, tiêu đề trồi từng dòng, nút hiện tuần tự
+   2. Scroll reveal (khi lướt xuống):
+      - Tiêu đề từng mục trồi lên từng từ qua mặt nạ (.word-mask > .word-inner)
+      - Từng dòng danh sách / phần tử trượt lên nối tiếp (.scroll-stagger)
+      - Khung thẻ nổi lên + phóng nhẹ + quầng sáng (.scroll-card)
+   ========================================================================= */
+
+/* ==================== 1. HERO ENTRANCE ==================== */
+@keyframes ghBgReveal {
+  0% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.16) translateY(16px);
+  }
+  100% {
+    opacity: 0.25;
+    transform: rotate(-8deg) scale(1.08) translateY(0);
+  }
+}
+
+.anim-bg-grid {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ghBgReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+@keyframes ghLineRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 118%, 0);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-line {
+  display: block;
+  will-change: transform, opacity;
+  animation: ghLineRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.18s) both;
+}
+
+.reveal-line.no-anim {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes ghFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.anim-fade-up {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ghFadeUp 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.6s) both;
+}
+
+.cta-item {
+  width: 100%;
+}
+
+@keyframes ghShowcaseRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.anim-showcase {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ghShowcaseRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.48s) both;
+}
+
+@keyframes ghHeaderDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.anim-header {
+  animation: ghHeaderDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+}
+
+.btn-download {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-download::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: ghBtnSheen 0.9s ease 1.45s 1 both;
+}
+
+@keyframes ghBtnSheen {
+  0% {
+    left: -130%;
+  }
+  100% {
+    left: 165%;
+  }
+}
+
+/* ==================== 2. SCROLL REVEAL KHI LƯỚT XUỐNG ==================== */
+
+/* --- 2A. Tiêu đề trồi lên từng từ qua mặt nạ (Word-by-word masked rise) --- */
+.scroll-heading {
+  font-size: clamp(1.65rem, 6.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  text-align: center;
+  margin-bottom: 18px;
+  color: #ffffff;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 118%, 0);
+  will-change: transform, opacity;
+  transition:
+    transform 0.66s cubic-bezier(0.22, 1, 0.36, 1) var(--w-delay, 0ms),
+    opacity 0.45s ease var(--w-delay, 0ms);
+}
+
+.is-visible .word-inner,
+.word-mask.is-visible .word-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* --- 2B. Từng dòng mô tả / checklist trượt lên nối tiếp nhau (Staggered) --- */
+.scroll-stagger {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  will-change: transform, opacity;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--s-delay, 0ms),
+    opacity 0.52s ease var(--s-delay, 0ms);
+}
+
+.is-visible .scroll-stagger,
+.scroll-stagger.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* --- 2C. Khung thẻ / Card nổi lên + phóng nhẹ + quầng sáng --- */
+.scroll-card {
+  position: relative;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.96);
+  will-change: transform, opacity;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--c-delay, 120ms),
+    opacity 0.65s ease var(--c-delay, 120ms),
+    box-shadow 0.8s ease var(--c-delay, 120ms);
+}
+
+.is-visible .scroll-card,
+.scroll-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Quầng sáng neon ẩn sau khối nội dung khi cuộn tới */
+.scroll-block {
+  position: relative;
+  padding: 26px 0;
+}
+
+.scroll-block::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(360px, 86vw);
+  height: 220px;
+  transform: translate(-50%, -50%) scale(0.75);
+  background: radial-gradient(
+    circle,
+    rgba(216, 255, 62, 0.13) 0%,
+    rgba(216, 255, 62, 0.03) 45%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.9s ease 0.18s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.scroll-block.is-visible::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* --- Tôn trọng cài đặt giảm chuyển động của hệ điều hành --- */
+@media (prefers-reduced-motion: reduce) {
+  .anim-bg-grid,
+  .reveal-line,
+  .anim-fade-up,
+  .anim-showcase,
+  .anim-header,
+  .btn-download::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .anim-bg-grid {
+    opacity: 0.24 !important;
+    transform: rotate(-8deg) scale(1.08) !important;
+  }
+
+  .word-inner,
+  .scroll-stagger,
+  .scroll-card,
+  .scroll-block::before {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

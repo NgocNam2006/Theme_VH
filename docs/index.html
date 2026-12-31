@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Việt Hoá Theme — Tải xuống chính thức</title>
+  <meta name="description" content="Ứng dụng Việt Hoá Theme cho HyperOS & MIUI. Tải xuống phiên bản APK mới nhất tự động cập nhật từ GitHub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --accent: #d8ff3e;
+      --accent-hover: #e5ff6e;
+      --accent-text: #09090b;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= BACKGROUND COLLAGE ================= */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: -12% -10%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      transform: rotate(-8deg) scale(1.08);
+      opacity: 0.25;
+    }
+
+    .bg-tile {
+      border-radius: 18px;
+      min-height: 150px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, #1b1b22 0%, #0d0d11 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-tile:nth-child(3n+1) {
+      background: linear-gradient(145deg, #252b16 0%, #101014 85%);
+    }
+    .bg-tile:nth-child(3n+2) {
+      background: linear-gradient(145deg, #1a2130 0%, #0c0d12 85%);
+    }
+    .bg-tile::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(5, 5, 7, 0.35) 0%, rgba(5, 5, 7, 0.92) 68%, #050507 100%),
+        linear-gradient(to bottom, #050507 0%, rgba(5, 5, 7, 0.4) 22%, rgba(5, 5, 7, 0.85) 75%, #050507 100%);
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 68px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 5, 7, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: #fff;
+      transition: opacity 0.2s;
+    }
+
+    .brand-link:hover {
+      opacity: 0.88;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+    }
+
+    .menu-btn {
+      position: absolute;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.25s ease;
+    }
+
+    .menu-btn.active span:first-child {
+      transform: translateY(4.5px) rotate(45deg);
+    }
+
+    .menu-btn.active span:last-child {
+      transform: translateY(-4.5px) rotate(-45deg);
+    }
+
+    /* Drawer Menu (KHÔNG chứa link Admin Panel) */
+    .nav-drawer {
+      position: fixed;
+      top: 68px;
+      right: 16px;
+      width: min(260px, calc(100vw - 32px));
+      background: rgba(16, 16, 20, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-drawer a {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e4e4e7;
+      transition: background 0.15s;
+    }
+
+    .nav-drawer a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    /* ================= MAIN PUBLIC VIEW ================= */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.45rem, 9.5vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .hero-gradient {
+      display: block;
+      background: linear-gradient(90deg, #dcff47 0%, #c8ff78 48%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 30px;
+      font-weight: 500;
+    }
+
+    /* ================= ACTION BUTTONS ================= */
+    .cta-stack {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-github {
+      width: 100%;
+      height: 52px;
+      border-radius: var(--radius);
+      background: rgba(22, 22, 26, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-github:hover {
+      background: rgba(38, 38, 44, 0.92);
+      border-color: rgba(255, 255, 255, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .btn-download {
+      width: 100%;
+      height: 58px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      border: none;
+      color: var(--accent-text);
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(216, 255, 62, 0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(216, 255, 62, 0.32);
+    }
+
+    .btn-download:active,
+    .btn-github:active {
+      transform: scale(0.985);
+    }
+
+    /* Release Metadata Strip */
+    .release-meta {
+      max-width: 360px;
+      margin: 0 auto 34px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      font-size: 0.84rem;
+      color: #d4d4d8;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-item strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .sync-badge {
+      width: 100%;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* ================= SHOWCASE CARD ================= */
+    .showcase-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #101014;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      margin-bottom: 48px;
+    }
+
+    .showcase-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(216, 255, 62, 0.18), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14), transparent 55%),
+        linear-gradient(135deg, #16161d 0%, #0b0b0f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .phone-mock {
+      width: min(290px, 88%);
+      border-radius: 18px;
+      background: rgba(15, 15, 20, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px;
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .phone-mock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .mock-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(216, 255, 62, 0.14);
+      border: 1px solid rgba(216, 255, 62, 0.3);
+    }
+
+    .mock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .mock-row span:last-child {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .showcase-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+
+    /* ================= FEATURES, CHANGELOG & BUG REPORT ================= */
+    .section-block {
+      margin-bottom: 42px;
+      scroll-margin-top: 78px;
+    }
+
+    .section-lead {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 440px;
+      margin: -6px auto 22px;
+    }
+
+    .section-card {
+      text-align: left;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      max-width: 460px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #e4e4e7;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .check-badge {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-top: 1px;
+      box-shadow: 0 0 12px rgba(216, 255, 62, 0.35);
+    }
+
+    /* Định dạng đẹp cho Nhật ký phiên bản (Markdown từ GitHub Releases) */
+    .changelog-body {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #d4d4d8;
+      word-break: break-word;
+    }
+
+    .changelog-body .cl-heading {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 14px 0 8px;
+    }
+
+    .changelog-body .cl-heading:first-child {
+      margin-top: 0;
+    }
+
+    .changelog-body .cl-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+
+    .changelog-body .cl-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .changelog-body .cl-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .changelog-body .cl-p {
+      margin-bottom: 8px;
+    }
+
+    .changelog-body .cl-p:last-child {
+      margin-bottom: 0;
+    }
+
+    .changelog-body strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .changelog-body em {
+      color: #e4e4e7;
+    }
+
+    .changelog-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #dcff47;
+      word-break: break-all;
+    }
+
+    /* ================= FORM BÁO LỖI TELEGRAM + ĐÍNH KÈM ẢNH ================= */
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .upload-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .upload-label-row label {
+      margin-bottom: 0 !important;
+    }
+
+    .upload-counter {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .upload-counter.has-files {
+      color: var(--accent);
+    }
+
+    .upload-dropzone {
+      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upload-dropzone:hover,
+    .upload-dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(216, 255, 62, 0.06);
+    }
+
+    .upload-dropzone.is-full {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .upload-dropzone-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(216, 255, 62, 0.12);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+
+    .upload-dropzone-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+
+    .upload-dropzone-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .upload-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .upload-preview-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d0d11;
+      aspect-ratio: 1 / 1;
+    }
+
+    .upload-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-preview-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(9, 9, 11, 0.85);
+      color: #ffffff;
+      font-size: 0.95rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .upload-preview-remove:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .upload-preview-size {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      padding: 3px 6px;
+      border-radius: 7px;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(4px);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #e4e4e7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .upload-progress-wrap {
+      margin-top: 10px;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .upload-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b8ff1a, #e2ff75);
+      border-radius: 999px;
+      transition: width 0.18s ease;
+    }
+
+    .report-submit-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: background 0.2s, transform 0.15s, opacity 0.2s;
+      box-shadow: 0 10px 26px rgba(216, 255, 62, 0.2);
+    }
+
+    .report-submit-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .report-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .report-status {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .report-status.ok {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      color: #86efac;
+    }
+
+    .report-status.err {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #fca5a5;
+    }
+
+    .report-direct-note {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tg-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .tg-pill-link:hover {
+      text-decoration: underline;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    select.form-control option {
+      background: #141418;
+      color: #ffffff;
+    }
+
+    .site-footer {
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: #71717a;
+      text-align: center;
+    }
+
+    /* ================= ADMIN PANEL (/ad-cp) ================= */
+    .admin-container {
+      position: relative;
+      z-index: 20;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .admin-card {
+      background: rgba(17, 17, 21, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .admin-login-box {
+      max-width: 420px;
+      margin: 48px auto;
+    }
+
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .admin-header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #d4d4d8;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    textarea.form-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-danger {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.success {
+      border-color: rgba(216, 255, 62, 0.5);
+      color: var(--accent);
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    @media (max-width: 520px) {
+      .bg-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .main-container {
+        padding-top: 34px;
+      }
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- Giữ bản CSS hiệu ứng v3 -->
+  <link rel="stylesheet" href="./animations.css?v=3" />
+</head>
+<body>
+
+  <!-- Nền lưới tối (fade-in + settle) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-grid anim-bg-grid">
+      <div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div>
+      <div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div>
+      <div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div>
+      <div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div><div class="bg-tile"></div>
+    </div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- HEADER: Logo gắn link về Home (/) -->
+  <header class="site-header anim-header">
+    <a href="/" class="brand-link" id="homeLogoLink" title="Về trang chủ">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="4.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 10L11 14L16 9" stroke="#d8ff3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span id="brandNameHeader">Việt Hoá Theme</span>
+    </a>
+
+    <button class="menu-btn" id="menuToggleBtn" aria-label="Mở menu">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Menu điều hướng công khai (không có link /ad-cp) -->
+  <nav class="nav-drawer hidden" id="navDrawer">
+    <a href="/" id="navHomeLink">Trang chủ</a>
+    <a href="#features" class="nav-close-item">Tính năng nổi bật</a>
+    <a href="#changelog" class="nav-close-item">Nhật ký cập nhật</a>
+    <a href="#bug-report" class="nav-close-item">Báo lỗi qua Telegram</a>
+    <a href="https://github.com/NgocNam2006/Theme_VH" target="_blank" rel="noopener noreferrer" id="navGithubLink">Mã nguồn GitHub</a>
+  </nav>
+
+  <!-- ==================== GIAO DIỆN CÔNG KHAI (TRANG CHỦ) ==================== -->
+  <main class="main-container" id="publicView">
+    <!-- Tiêu đề Hero: mỗi dòng bọc trong .reveal-mask > .reveal-line -->
+    <h1 class="hero-title" id="heroTitle">
+      <span class="reveal-mask">
+        <span class="reveal-line hero-gradient" id="heroLine1" style="--delay: 0.18s;">Việt Hoá Theme,</span>
+      </span>
+      <span id="heroLine2Wrap">
+        <span class="reveal-mask">
+          <span class="reveal-line" style="--delay: 0.32s;">mượt mà trên</span>
+        </span>
+        <span class="reveal-mask">
+          <span class="reveal-line" style="--delay: 0.46s;">thiết bị của bạn</span>
+        </span>
+      </span>
+    </h1>
+
+    <p class="hero-subtitle anim-fade-up" id="heroSubtitle" style="--delay: 0.62s;">
+      Việt hoá giao diện HyperOS & MIUI nhanh chóng, giữ trọn bố cục gốc mọi lúc.
+    </p>
+
+    <!-- Cụm nút hiện tuần tự: GitHub ở trên, Tải xuống APK ở dưới -->
+    <div class="cta-stack">
+      <div class="cta-item anim-fade-up" style="--delay: 0.80s;">
+        <a
+          href="https://github.com/NgocNam2006/Theme_VH"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-github"
+          id="githubBtn"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5C0 17.8 3.44 22.3 8.21 23.89C8.81 24 9.03 23.63 9.03 23.31C9.03 23.02 9.02 22.25 9.01 21.23C5.67 21.96 4.97 19.62 4.97 19.62C4.42 18.23 3.63 17.86 3.63 17.86C2.54 17.12 3.71 17.13 3.71 17.13C4.91 17.22 5.55 18.37 5.55 18.37C6.62 20.2 8.36 19.67 9.05 19.37C9.16 18.59 9.47 18.06 9.81 17.76C7.15 17.46 4.35 16.43 4.35 11.83C4.35 10.52 4.82 9.45 5.58 8.61C5.46 8.31 5.05 7.09 5.7 5.44C5.7 5.44 6.71 5.12 9 6.67C9.96 6.4 10.98 6.27 12 6.26C13.02 6.27 14.04 6.4 15 6.67C17.29 5.12 18.3 5.44 18.3 5.44C18.95 7.09 18.54 8.31 18.42 8.61C19.18 9.45 19.65 10.52 19.65 11.83C19.65 16.44 16.84 17.45 14.17 17.75C14.6 18.12 14.98 18.85 14.98 19.97C14.98 21.58 14.96 22.87 14.96 23.31C14.96 23.63 15.18 24.01 15.79 23.89C20.56 22.3 24 17.8 24 12.5C24 5.87 18.63 0.5 12 0.5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="cta-item anim-fade-up" style="--delay: 0.98s;">
+        <a
+          href="https://github.com/NgocNam2006/Theme_VH/releases"
+          class="btn-download"
+          id="downloadBtn"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="downloadBtnText">Tải xuống APK</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Thông tin phiên bản & dung lượng tự động đồng bộ từ GitHub Releases -->
+    <div class="release-meta anim-fade-up" style="--delay: 1.14s;">
+      <div class="meta-item">
+        <span class="status-dot"></span>
+        <span>Phiên bản: <strong id="metaVersion">Đang kiểm tra...</strong></span>
+      </div>
+      <div class="meta-item">
+        <span>Dung lượng: <strong id="metaSize">-- MB</strong></span>
+      </div>
+      <div class="meta-item">
+        <span>Cập nhật: <strong id="metaDate">--/--/----</strong></span>
+      </div>
+      <div class="sync-badge" id="syncStatusText">
+        Đang kết nối GitHub Releases (NgocNam2006/Theme_VH)...
+      </div>
+    </div>
+
+    <!-- Khung Showcase nổi lên mềm mại -->
+    <div class="showcase-card anim-showcase" style="--delay: 0.48s;">
+      <img src="" alt="Việt Hoá Theme Preview" class="showcase-media hidden" id="showcaseImg" />
+      <div class="showcase-placeholder" id="showcasePlaceholder">
+        <div class="phone-mock">
+          <div class="phone-mock-top">
+            <span>Việt Hoá Theme</span>
+            <span class="mock-pill" id="mockVersionPill">AUTO OTA</span>
+          </div>
+          <div class="mock-row">
+            <span>Gói chủ đề .mtz / .bak</span>
+            <span>Sẵn sàng</span>
+          </div>
+          <div class="mock-row">
+            <span>Xuất strings_vi_VN.xml</span>
+            <span>100%</span>
+          </div>
+          <div class="mock-row" style="margin-bottom: 0;">
+            <span>Nhập trực tiếp Theme Store</span>
+            <span>HyperOS</span>
+          </div>
+        </div>
+      </div>
+      <div class="showcase-caption" id="showcaseCaption">
+        Việt hoá giao diện HyperOS cực nhanh với Việt Hoá Theme.
+      </div>
+    </div>
+
+    <!-- ==================== MỤC 1: TÍNH NĂNG (SCROLL REVEAL) ==================== -->
+    <section class="section-block scroll-block" id="features" data-scroll-reveal>
+      <h2 class="scroll-heading" data-scroll-words>Việt hoá nhanh gọn, chuẩn giao diện gốc</h2>
+      <ul class="feature-list">
+        <li class="scroll-stagger" style="--s-delay: 220ms;">
+          <span class="check-badge">✓</span>
+          <span>Hỗ trợ Việt hoá trực tiếp các tệp chủ đề <strong>.mtz, .bak, .zip</strong> cho Xiaomi &amp; Redmi.</span>
+        </li>
+        <li class="scroll-stagger" style="--s-delay: 340ms;">
+          <span class="check-badge">✓</span>
+          <span>Giữ nguyên tài nguyên đồ hoạ, bố cục và tương thích mượt mà với HyperOS.</span>
+        </li>
+        <li class="scroll-stagger" style="--s-delay: 460ms;">
+          <span class="check-badge">✓</span>
+          <span>Tự động phát hiện và cập nhật phiên bản APK mới nhất ngay từ GitHub Releases.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== MỤC 2: NHẬT KÝ PHIÊN BẢN (SCROLL REVEAL) ==================== -->
+    <section class="section-block scroll-block" id="changelog" data-scroll-reveal>
+      <h2 class="scroll-heading" data-scroll-words>Cập nhật tự động từng phiên bản</h2>
+      <div class="section-card scroll-card" style="--c-delay: 200ms;">
+        <div class="section-title">
+          <span>Nhật ký thay đổi</span>
+          <span style="font-size: 0.84rem; color: var(--accent);" id="changelogTag">Mới nhất</span>
+        </div>
+        <div class="changelog-body" id="changelogBody">Đang tải ghi chú bản phát hành từ GitHub...</div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC 3: BÁO LỖI TRỰC TIẾP LÊN TELEGRAM ==================== -->
+    <section class="section-block scroll-block" id="bug-report" data-scroll-reveal>
+      <h2 class="scroll-heading" data-scroll-words>Gặp lỗi? Báo ngay cho nhà phát triển</h2>
+      <p class="section-lead scroll-stagger" style="--s-delay: 220ms;">
+        Ghi lại lỗi và đính kèm ảnh chụp màn hình bên dưới — Bot sẽ gửi thông báo ngay lập tức tới Telegram <strong>@ngocnamm_2006</strong>.
+      </p>
+
+      <div class="section-card scroll-card" style="--c-delay: 280ms;">
+        <form id="bugReportForm" novalidate>
+          <!-- Trường ẩn chống spam bot -->
+          <input type="text" name="website" id="reportHoneypot" class="hp-field" tabindex="-1" autocomplete="off" />
+
+          <div class="report-grid">
+            <div class="form-group">
+              <label for="reportCategory">Loại lỗi</label>
+              <select id="reportCategory" class="form-control">
+                <option value="Lỗi Việt hoá (.mtz / .bak / .zip)">Lỗi Việt hoá (.mtz / .bak / .zip)</option>
+                <option value="Lỗi cài đặt / nhập Theme">Lỗi cài đặt / nhập Theme</option>
+                <option value="Lỗi văng app (Crash)">Lỗi văng app (Crash)</option>
+                <option value="Lỗi hiển thị / giao diện">Lỗi hiển thị / giao diện</option>
+                <option value="Lỗi tải xuống / Cập nhật OTA">Lỗi tải xuống / Cập nhật OTA</option>
+                <option value="Góp ý tính năng / Khác">Góp ý tính năng / Khác</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="reportAppVersion">Phiên bản App</label>
+              <input type="text" id="reportAppVersion" class="form-control" placeholder="Tự động điền..." />
+            </div>
+          </div>
+
+          <div class="report-grid">
+            <div class="form-group">
+              <label for="reportDevice">Thiết bị &amp; HyperOS / MIUI</label>
+              <input type="text" id="reportDevice" class="form-control" placeholder="VD: Redmi K60 - HyperOS 2" maxlength="120" />
+            </div>
+
+            <div class="form-group">
+              <label for="reportContact">Liên hệ của bạn (tuỳ chọn)</label>
+              <input type="text" id="reportContact" class="form-control" placeholder="Telegram @user hoặc Zalo" maxlength="100" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reportDescription">Mô tả chi tiết lỗi <span style="color: var(--accent);">*</span></label>
+            <textarea
+              id="reportDescription"
+              class="form-control"
+              placeholder="Ghi rõ bạn đang làm bước nào, tên theme gặp lỗi hoặc thông báo lỗi hiện ra..."
+              maxlength="1800"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Đính kèm ảnh chụp lỗi (Tối đa 3 ảnh, tổng tối đa 50 MB) -->
+          <div class="form-group">
+            <div class="upload-label-row">
+              <label for="reportImages">Đính kèm ảnh (tuỳ chọn)</label>
+              <span class="upload-counter" id="uploadCounter">0/3 ảnh • 0 MB / 50 MB</span>
+            </div>
+
+            <input
+              type="file"
+              id="reportImages"
+              class="hidden"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              multiple
+            />
+
+            <div
+              class="upload-dropzone"
+              id="uploadDropzone"
+              role="button"
+              tabindex="0"
+              aria-label="Chọn hoặc kéo thả tối đa 3 ảnh"
+            >
+              <span class="upload-dropzone-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </span>
+              <span class="upload-dropzone-title" id="uploadDropzoneTitle">Chọn hoặc kéo thả ảnh lỗi vào đây</span>
+              <span class="upload-dropzone-sub">Hỗ trợ JPG, PNG, WEBP, GIF • Tối đa 3 ảnh, tổng tối đa 50 MB</span>
+            </div>
+
+            <div class="upload-preview-grid hidden" id="uploadPreviewGrid"></div>
+          </div>
+
+          <button type="submit" class="report-submit-btn" id="reportSubmitBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 2.66a1.12 1.12 0 0 0-1.15-.14L2.49 10.1a1.08 1.08 0 0 0 .06 2.02l4.77 1.54 1.85 5.83a1.05 1.05 0 0 0 1.76.43l2.68-2.64 4.82 3.55a1.13 1.13 0 0 0 1.78-.67l2.99-16.2a1.12 1.12 0 0 0-.26-1.26ZM9.36 13.73l8.67-5.63-6.64 6.9-.42 3.16-1.29-4.05-3.44-1.1 11.42-4.72-8.3 5.44Z"/>
+            </svg>
+            <span id="reportSubmitText">Gửi báo lỗi lên Telegram</span>
+          </button>
+
+          <div class="upload-progress-wrap hidden" id="uploadProgressWrap">
+            <div class="upload-progress-bar" id="uploadProgressBar"></div>
+          </div>
+
+          <div id="reportStatusBox" class="report-status hidden"></div>
+
+          <div class="report-direct-note">
+            <span>Bot tự động báo về <strong>@ngocnamm_2006</strong></span>
+            <a href="https://t.me/ngocnamm_2006" target="_blank" rel="noopener noreferrer" class="tg-pill-link">
+              Nhắn trực tiếp Telegram →
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer scroll-stagger" data-scroll-reveal>
+      © 2026 Việt Hoá Theme • Phát triển bởi Tsuka
+    </footer>
+  </main>
+
+  <!-- ==================== ADMIN PANEL ẨN (/ad-cp) ==================== -->
+  <section class="admin-container hidden" id="adminView">
+
+    <!-- Màn hình đăng nhập Admin (Không có nút đăng ký) -->
+    <div class="admin-card admin-login-box" id="adminLoginCard">
+      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">Đăng nhập Quản trị</h2>
+      <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 20px;">
+        Khu vực dành riêng cho quản trị viên Việt Hoá Theme.
+      </p>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email quản trị (Firebase Auth)</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="admin@hongocnam.id.vn" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required />
+        </div>
+        <div class="btn-row" style="margin-top: 20px;">
+          <button type="submit" class="btn-primary" style="flex: 1;">Đăng nhập</button>
+          <a href="/" class="btn-secondary">Trang chủ</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Bảng điều khiển sau khi đăng nhập -->
+    <div class="hidden" id="adminDashboard">
+      <div class="admin-header">
+        <div>
+          <h1>Admin Panel — Việt Hoá Theme</h1>
+          <p style="font-size: 0.84rem; color: var(--muted);" id="adminUserEmail">Đã đăng nhập</p>
+        </div>
+        <div class="btn-row">
+          <a href="/" class="btn-secondary">Xem trang chủ</a>
+          <button type="button" class="btn-danger" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </div>
+
+      <!-- Thống kê -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Phiên bản hiện tại</div>
+          <div class="stat-value" id="statVersion">--</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Dung lượng APK</div>
+          <div class="stat-value" id="statSize">--</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tổng lượt tải</div>
+          <div class="stat-value" id="statDownloads">0</div>
+        </div>
+      </div>
+
+      <!-- Đồng bộ GitHub Releases -->
+      <div class="admin-card">
+        <h2 class="section-title">Đồng bộ GitHub Releases</h2>
+        <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 14px;">
+          Kho lưu trữ theo dõi: <strong style="color: #fff;" id="adminRepoLabel">NgocNam2006/Theme_VH</strong>
+        </p>
+
+        <div class="switch-row">
+          <div>
+            <div style="font-weight: 600; font-size: 0.92rem;">Tự động cập nhật khi có Release mới</div>
+            <div style="font-size: 0.8rem; color: var(--muted);">Tự lấy link APK, phiên bản và dung lượng mới nhất lên Firebase</div>
+          </div>
+          <input type="checkbox" id="cfgAutoSync" checked style="width: 20px; height: 20px; accent-color: #d8ff3e;" />
+        </div>
+
+        <div class="form-group">
+          <label>Link APK hiện tại trên hệ thống</label>
+          <input type="text" id="adminCurrentApkUrl" class="form-control" readonly />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="forceSyncBtn">Kiểm tra &amp; Đồng bộ GitHub ngay</button>
+        </div>
+      </div>
+
+      <!-- Cấu hình giao diện & nội dung lưu Firebase -->
+      <div class="admin-card">
+        <h2 class="section-title">Cấu hình giao diện &amp; Nội dung</h2>
+        <form id="adminConfigForm">
+          <div class="form-group">
+            <label for="cfgAppName">Tên ứng dụng (Header)</label>
+            <input type="text" id="cfgAppName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="cfgHeroLine1">Tiêu đề dòng 1 (Chữ màu gradient)</label>
+            <input type="text" id="cfgHeroLine1" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="cfgHeroLine2">Tiêu đề dòng 2 (Hỗ trợ xuống dòng với &lt;br&gt;)</label>
+            <input type="text" id="cfgHeroLine2" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="cfgSubtitle">Mô tả ngắn</label>
+            <textarea id="cfgSubtitle" class="form-control"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="cfgGithubUrl">Link nút GitHub</label>
+            <input type="url" id="cfgGithubUrl" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="cfgShowcaseImg">URL ảnh Showcase (để trống để dùng khung mẫu mặc định)</label>
+            <input type="url" id="cfgShowcaseImg" class="form-control" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label for="cfgShowcaseCaption">Chú thích ảnh Showcase</label>
+            <input type="text" id="cfgShowcaseCaption" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="cfgManualApkUrl">Link APK thủ công (chỉ dùng khi tắt Tự động cập nhật)</label>
+            <input type="url" id="cfgManualApkUrl" class="form-control" placeholder="https://github.com/..." />
+          </div>
+          <div class="form-group">
+            <label for="cfgManualVersion">Phiên bản thủ công</label>
+            <input type="text" id="cfgManualVersion" class="form-control" placeholder="v1.0.0" />
+          </div>
+          <div class="form-group">
+            <label for="cfgManualSize">Dung lượng thủ công</label>
+            <input type="text" id="cfgManualSize" class="form-control" placeholder="12.5 MB" />
+          </div>
+
+          <button type="submit" class="btn-primary">Lưu cấu hình lên Firebase</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast thông báo -->
+  <div class="toast hidden" id="toastBox"></div>
+
+  <!-- ==================== SCRIPT CHÍNH (IMPORT CẤU HÌNH TỪ config.js) ==================== -->
+  <script type="module">
+    import { firebaseConfig, githubConfig } from "./config.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      update,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const GITHUB_OWNER = githubConfig.owner;
+    const GITHUB_REPO = githubConfig.repo;
+    const GITHUB_REPO_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
+    const GITHUB_RELEASES_PAGE = `${GITHUB_REPO_URL}/releases`;
+
+    document.getElementById("adminRepoLabel").textContent = `${GITHUB_OWNER}/${GITHUB_REPO}`;
+
+    const DEFAULT_CONFIG = {
+      appName: "Việt Hoá Theme",
+      heroLine1: "Việt Hoá Theme,",
+      heroLine2: "mượt mà trên<br/>thiết bị của bạn",
+      subtitle: "Việt hoá giao diện HyperOS & MIUI nhanh chóng, giữ trọn bố cục gốc mọi lúc.",
+      githubUrl: GITHUB_REPO_URL,
+      showcaseImg: "",
+      showcaseCaption: "Việt hoá giao diện HyperOS cực nhanh với Việt Hoá Theme.",
+      autoSyncGithub: true,
+      manualApkUrl: "",
+      manualVersion: "",
+      manualSize: ""
+    };
+
+    const isFirebaseConfigured =
+      firebaseConfig &&
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes("YOUR_");
+
+    let db = null;
+    let auth = null;
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+      auth = getAuth(app);
+    }
+
+    let currentConfig = { ...DEFAULT_CONFIG };
+    let lastRenderedHeroLine2 = DEFAULT_CONFIG.heroLine2;
+    let initialAnimDone = false;
+    setTimeout(() => {
+      initialAnimDone = true;
+    }, 1500);
+
+    let currentRelease = {
+      version: "Đang cập nhật",
+      sizeText: "-- MB",
+      downloadUrl: GITHUB_RELEASES_PAGE,
+      fileName: "",
+      publishedAt: "",
+      changelog: "Chưa có thông tin phát hành.",
+      syncedAt: 0
+    };
+
+    function showToast(message, type = "success") {
+      const box = document.getElementById("toastBox");
+      box.textContent = message;
+      box.className = `toast ${type}`;
+      box.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3400);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || isNaN(bytes)) return "0 MB";
+      if (bytes < 1024 * 1024) {
+        return `${(bytes / 1024).toFixed(1)} KB`;
+      }
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function formatDateVN(isoString) {
+      if (!isoString) return "--/--/----";
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return "--/--/----";
+      return d.toLocaleDateString("vi-VN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    function isAdminRoute() {
+      const path = window.location.pathname.replace(/\/+$/, "");
+      return path === "/ad-cp" || window.location.hash === "#/ad-cp";
+    }
+
+    // Chuyển đổi Markdown cơ bản từ GitHub Release sang HTML an toàn (chống XSS)
+    function renderSafeMarkdown(rawText) {
+      const escapeHtml = (str) =>
+        String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const formatInline = (text) => {
+        let out = escapeHtml(text);
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
+        return out;
+      };
+
+      const lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n");
+      const htmlParts = [];
+      let inList = false;
+
+      const closeList = () => {
+        if (inList) {
+          htmlParts.push("</ul>");
+          inList = false;
+        }
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeList();
+          continue;
+        }
+
+        const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
+        if (headingMatch) {
+          closeList();
+          htmlParts.push(`<div class="cl-heading">${formatInline(headingMatch[1])}</div>`);
+          continue;
+        }
+
+        const listMatch = line.match(/^[-*•]\s+(.+)$/);
+        if (listMatch) {
+          if (!inList) {
+            htmlParts.push('<ul class="cl-list">');
+            inList = true;
+          }
+          htmlParts.push(`<li>${formatInline(listMatch[1])}</li>`);
+          continue;
+        }
+
+        closeList();
+        htmlParts.push(`<p class="cl-p">${formatInline(line)}</p>`);
+      }
+
+      closeList();
+      return htmlParts.join("");
+    }
+
+    // ==================== HIỆU ỨNG CUỘN TRANG (SCROLL REVEAL) ====================
+    function setupScrollAnimations() {
+      document.querySelectorAll("[data-scroll-words]").forEach((heading) => {
+        if (heading.dataset.wordsReady === "1") return;
+        const text = heading.textContent.trim();
+        const words = text.split(/\s+/).filter(Boolean);
+        heading.textContent = "";
+
+        words.forEach((word, index) => {
+          const mask = document.createElement("span");
+          mask.className = "word-mask";
+
+          const inner = document.createElement("span");
+          inner.className = "word-inner";
+          inner.style.setProperty("--w-delay", `${index * 65}ms`);
+          inner.textContent = word;
+
+          mask.appendChild(inner);
+          heading.appendChild(mask);
+
+          if (index < words.length - 1) {
+            heading.appendChild(document.createTextNode(" "));
+          }
+        });
+
+        heading.dataset.wordsReady = "1";
+      });
+
+      const targets = document.querySelectorAll("[data-scroll-reveal]");
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.14,
+          rootMargin: "0px 0px -8% 0px"
+        }
+      );
+
+      targets.forEach((el) => observer.observe(el));
+    }
+
+    // Tách dòng tiêu đề Hero theo <br> và bọc từng dòng vào khung mặt nạ (.reveal-mask)
+    function renderHeroLine2(rawHtml, skipAnim = false) {
+      const wrap = document.getElementById("heroLine2Wrap");
+      if (!wrap) return;
+
+      const lines = String(rawHtml || "")
+        .split(/<br\s*\/?>|\n/gi)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      wrap.innerHTML = "";
+      lines.forEach((lineText, idx) => {
+        const mask = document.createElement("span");
+        mask.className = "reveal-mask";
+
+        const line = document.createElement("span");
+        line.className = skipAnim ? "reveal-line no-anim" : "reveal-line";
+        if (!skipAnim) {
+          line.style.setProperty("--delay", `${(0.32 + idx * 0.14).toFixed(2)}s`);
+        }
+        line.textContent = lineText;
+
+        mask.appendChild(line);
+        wrap.appendChild(mask);
+      });
+    }
+
+    // Menu mobile
+    const menuBtn = document.getElementById("menuToggleBtn");
+    const navDrawer = document.getElementById("navDrawer");
+
+    menuBtn.addEventListener("click", () => {
+      menuBtn.classList.toggle("active");
+      navDrawer.classList.toggle("hidden");
+    });
+
+    document.querySelectorAll(".nav-close-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        menuBtn.classList.remove("active");
+        navDrawer.classList.add("hidden");
+      });
+    });
+
+    // Logo luôn dẫn về trang chủ
+    document.getElementById("homeLogoLink").addEventListener("click", (e) => {
+      if (isAdminRoute()) {
+        e.preventDefault();
+        window.history.pushState({}, "", "/");
+        renderRoute();
+      }
+    });
+
+    function applyConfigToUI(cfg) {
+      document.title = `${cfg.appName} — Tải xuống chính thức`;
+      document.getElementById("brandNameHeader").textContent = cfg.appName;
+      document.getElementById("heroLine1").textContent = cfg.heroLine1;
+
+      if (cfg.heroLine2 !== lastRenderedHeroLine2) {
+        renderHeroLine2(cfg.heroLine2, initialAnimDone);
+        lastRenderedHeroLine2 = cfg.heroLine2;
+      }
+
+      document.getElementById("heroSubtitle").textContent = cfg.subtitle;
+
+      const ghUrl = cfg.githubUrl || GITHUB_REPO_URL;
+      document.getElementById("githubBtn").href = ghUrl;
+      document.getElementById("navGithubLink").href = ghUrl;
+
+      const imgEl = document.getElementById("showcaseImg");
+      const placeholderEl = document.getElementById("showcasePlaceholder");
+      if (cfg.showcaseImg && cfg.showcaseImg.trim() !== "") {
+        imgEl.src = cfg.showcaseImg.trim();
+        imgEl.classList.remove("hidden");
+        placeholderEl.classList.add("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+        placeholderEl.classList.remove("hidden");
+      }
+      document.getElementById("showcaseCaption").textContent = cfg.showcaseCaption || "";
+    }
+
+    function applyReleaseToUI(rel, statusNote = "") {
+      const useManual = currentConfig.autoSyncGithub === false && currentConfig.manualApkUrl;
+      const version = useManual ? (currentConfig.manualVersion || rel.version) : rel.version;
+      const sizeText = useManual ? (currentConfig.manualSize || rel.sizeText) : rel.sizeText;
+      const downloadUrl = useManual ? currentConfig.manualApkUrl : rel.downloadUrl;
+
+      document.getElementById("downloadBtn").href = downloadUrl || GITHUB_RELEASES_PAGE;
+      document.getElementById("metaVersion").textContent = version || "Chưa có bản phát hành";
+      document.getElementById("metaSize").textContent = sizeText || "-- MB";
+      document.getElementById("metaDate").textContent = formatDateVN(rel.publishedAt);
+      document.getElementById("mockVersionPill").textContent = version || "AUTO OTA";
+      document.getElementById("changelogTag").textContent = version || "Mới nhất";
+
+      const changelogText =
+        rel.changelog && rel.changelog.trim()
+          ? rel.changelog
+          : "Cải thiện hiệu năng và tối ưu tương thích HyperOS.";
+      document.getElementById("changelogBody").innerHTML = renderSafeMarkdown(changelogText);
+
+      const reportVerInput = document.getElementById("reportAppVersion");
+      if (reportVerInput && !reportVerInput.dataset.userEdited && version && version !== "Đang cập nhật") {
+        reportVerInput.value = version;
+      }
+
+      if (statusNote) {
+        document.getElementById("syncStatusText").textContent = statusNote;
+      }
+
+      document.getElementById("statVersion").textContent = version || "--";
+      document.getElementById("statSize").textContent = sizeText || "--";
+      document.getElementById("adminCurrentApkUrl").value = downloadUrl || "";
+    }
+
+    async function fetchLatestGithubRelease() {
+      const latestUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+      let releaseData = null;
+
+      let res = await fetch(latestUrl, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+
+      if (res.ok) {
+        releaseData = await res.json();
+      } else {
+        const listRes = await fetch(
+          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases?per_page=1`,
+          { headers: { Accept: "application/vnd.github+json" } }
+        );
+        if (listRes.ok) {
+          const list = await listRes.json();
+          if (Array.isArray(list) && list.length > 0) {
+            releaseData = list[0];
+          }
+        }
+      }
+
+      if (!releaseData) {
+        throw new Error("Chưa tìm thấy bản phát hành nào trên GitHub Releases.");
+      }
+
+      const assets = Array.isArray(releaseData.assets) ? releaseData.assets : [];
+      const apkAsset =
+        assets.find((a) => a.name && a.name.toLowerCase().endsWith(".apk")) ||
+        assets[0] ||
+        null;
+
+      return {
+        version: releaseData.tag_name || releaseData.name || "Mới nhất",
+        sizeBytes: apkAsset ? apkAsset.size : 0,
+        sizeText: apkAsset ? formatBytes(apkAsset.size) : "Xem trên GitHub",
+        downloadUrl: apkAsset ? apkAsset.browser_download_url : (releaseData.html_url || GITHUB_RELEASES_PAGE),
+        fileName: apkAsset ? apkAsset.name : "",
+        publishedAt: releaseData.published_at || "",
+        changelog: releaseData.body || "",
+        releasePageUrl: releaseData.html_url || GITHUB_RELEASES_PAGE,
+        syncedAt: Date.now()
+      };
+    }
+
+    async function syncReleaseWithGithub(force = false) {
+      if (!force && currentConfig.autoSyncGithub === false) {
+        applyReleaseToUI(currentRelease, "Đang dùng cấu hình thủ công từ Admin Panel");
+        return;
+      }
+
+      try {
+        const latest = await fetchLatestGithubRelease();
+        const isNewer =
+          latest.version !== currentRelease.version ||
+          latest.downloadUrl !== currentRelease.downloadUrl ||
+          latest.sizeText !== currentRelease.sizeText;
+
+        currentRelease = latest;
+        applyReleaseToUI(
+          currentRelease,
+          isNewer
+            ? `Đã tự động cập nhật bản mới ${latest.version} từ GitHub Releases`
+            : `Đã đồng bộ bản mới nhất (${latest.version}) từ GitHub Releases`
+        );
+
+        if (db && (isNewer || force)) {
+          try {
+            await set(ref(db, "release"), latest);
+          } catch (writeErr) {
+            console.warn("Không thể ghi cache release lên Firebase:", writeErr.message);
+          }
+        }
+
+        if (force) {
+          showToast(`Đã đồng bộ thành công phiên bản ${latest.version} (${latest.sizeText})!`);
+        }
+      } catch (err) {
+        console.warn("Lỗi kiểm tra GitHub Releases:", err.message);
+        applyReleaseToUI(
+          currentRelease,
+          currentRelease.downloadUrl !== GITHUB_RELEASES_PAGE
+            ? "Đang dùng dữ liệu bản phát hành đã lưu trên Firebase"
+            : "Mở trang Releases GitHub để tải phiên bản mới nhất"
+        );
+        if (force) {
+          showToast(err.message || "Không thể kết nối GitHub Releases", "error");
+        }
+      }
+    }
+
+    async function loadInitialData() {
+      if (db) {
+        try {
+          const [cfgSnap, relSnap, dlSnap] = await Promise.all([
+            get(ref(db, "config")),
+            get(ref(db, "release")),
+            get(ref(db, "stats/downloads"))
+          ]);
+
+          if (cfgSnap.exists()) {
+            currentConfig = { ...DEFAULT_CONFIG, ...cfgSnap.val() };
+          }
+          if (relSnap.exists()) {
+            currentRelease = { ...currentRelease, ...relSnap.val() };
+          }
+          if (dlSnap.exists()) {
+            document.getElementById("statDownloads").textContent = Number(dlSnap.val() || 0).toLocaleString("vi-VN");
+          }
+        } catch (err) {
+          console.warn("Lỗi đọc Firebase:", err.message);
+        }
+      }
+
+      applyConfigToUI(currentConfig);
+      applyReleaseToUI(currentRelease, "Đang kiểm tra bản cập nhật mới từ GitHub...");
+      populateAdminForm();
+
+      await syncReleaseWithGithub(false);
+    }
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (!db) return;
+      runTransaction(ref(db, "stats/downloads"), (count) => (count || 0) + 1).catch(() => {});
+    });
+
+    // ==================== GỬI BÁO LỖI + ĐÍNH KÈM ẢNH LÊN TELEGRAM ====================
+    const MAX_REPORT_IMAGES = 3;
+    const MAX_REPORT_TOTAL_BYTES = 50 * 1024 * 1024; // 50 MB
+    const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+
+    const reportVersionInput = document.getElementById("reportAppVersion");
+    reportVersionInput.addEventListener("input", () => {
+      reportVersionInput.dataset.userEdited = "1";
+    });
+
+    const bugReportForm = document.getElementById("bugReportForm");
+    const reportSubmitBtn = document.getElementById("reportSubmitBtn");
+    const reportSubmitText = document.getElementById("reportSubmitText");
+    const reportStatusBox = document.getElementById("reportStatusBox");
+    const reportImagesInput = document.getElementById("reportImages");
+    const uploadDropzone = document.getElementById("uploadDropzone");
+    const uploadDropzoneTitle = document.getElementById("uploadDropzoneTitle");
+    const uploadCounter = document.getElementById("uploadCounter");
+    const uploadPreviewGrid = document.getElementById("uploadPreviewGrid");
+    const uploadProgressWrap = document.getElementById("uploadProgressWrap");
+    const uploadProgressBar = document.getElementById("uploadProgressBar");
+
+    // Lưu mảng { file, previewUrl }
+    let selectedImages = [];
+
+    function getSelectedTotalBytes() {
+      return selectedImages.reduce((sum, item) => sum + (item.file.size || 0), 0);
+    }
+
+    function setReportStatus(message, isOk) {
+      reportStatusBox.textContent = message;
+      reportStatusBox.className = `report-status ${isOk ? "ok" : "err"}`;
+      reportStatusBox.classList.remove("hidden");
+    }
+
+    function renderImagePreviews() {
+      const count = selectedImages.length;
+      const totalBytes = getSelectedTotalBytes();
+      const totalMB = (totalBytes / (1024 * 1024)).toFixed(totalBytes > 0 ? 2 : 0);
+
+      uploadCounter.textContent = `${count}/${MAX_REPORT_IMAGES} ảnh • ${totalMB} MB / 50 MB`;
+      uploadCounter.classList.toggle("has-files", count > 0);
+      uploadDropzone.classList.toggle("is-full", count >= MAX_REPORT_IMAGES);
+      uploadDropzoneTitle.textContent =
+        count >= MAX_REPORT_IMAGES
+          ? "Đã chọn đủ tối đa 3 ảnh"
+          : "Chọn hoặc kéo thả ảnh lỗi vào đây";
+
+      uploadPreviewGrid.innerHTML = "";
+      if (count === 0) {
+        uploadPreviewGrid.classList.add("hidden");
+        return;
+      }
+
+      uploadPreviewGrid.classList.remove("hidden");
+      selectedImages.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "upload-preview-item";
+
+        const img = document.createElement("img");
+        img.src = item.previewUrl;
+        img.alt = item.file.name;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "upload-preview-remove";
+        removeBtn.setAttribute("aria-label", `Xoá ảnh ${item.file.name}`);
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          URL.revokeObjectURL(item.previewUrl);
+          selectedImages.splice(index, 1);
+          renderImagePreviews();
+        });
+
+        const sizeBadge = document.createElement("div");
+        sizeBadge.className = "upload-preview-size";
+        sizeBadge.textContent = formatBytes(item.file.size);
+
+        card.appendChild(img);
+        card.appendChild(removeBtn);
+        card.appendChild(sizeBadge);
+        uploadPreviewGrid.appendChild(card);
+      });
+    }
+
+    function clearSelectedImages() {
+      selectedImages.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+      selectedImages = [];
+      reportImagesInput.value = "";
+      renderImagePreviews();
+    }
+
+    function addFilesToSelection(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      let currentTotal = getSelectedTotalBytes();
+      const warnings = [];
+
+      for (const file of files) {
+        if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+          warnings.push(`"${file.name}" không phải ảnh JPG/PNG/WEBP/GIF.`);
+          continue;
+        }
+
+        const isDuplicate = selectedImages.some(
+          (item) =>
+            item.file.name === file.name &&
+            item.file.size === file.size &&
+            item.file.lastModified === file.lastModified
+        );
+        if (isDuplicate) continue;
+
+        if (selectedImages.length >= MAX_REPORT_IMAGES) {
+          warnings.push(`Chỉ được chọn tối đa ${MAX_REPORT_IMAGES} ảnh.`);
+          break;
+        }
+
+        if (currentTotal + file.size > MAX_REPORT_TOTAL_BYTES) {
+          warnings.push(`"${file.name}" vượt quá tổng giới hạn 50 MB.`);
+          continue;
+        }
+
+        selectedImages.push({
+          file,
+          previewUrl: URL.createObjectURL(file)
+        });
+        currentTotal += file.size;
+      }
+
+      reportImagesInput.value = "";
+      renderImagePreviews();
+
+      if (warnings.length > 0) {
+        showToast(warnings[0], "error");
+      }
+    }
+
+    uploadDropzone.addEventListener("click", () => {
+      if (selectedImages.length >= MAX_REPORT_IMAGES) {
+        showToast(`Đã đạt tối đa ${MAX_REPORT_IMAGES} ảnh. Xoá bớt ảnh cũ nếu muốn thay.`, "error");
+        return;
+      }
+      reportImagesInput.click();
+    });
+
+    uploadDropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        uploadDropzone.click();
+      }
+    });
+
+    reportImagesInput.addEventListener("change", (e) => {
+      addFilesToSelection(e.target.files);
+    });
+
+    ["dragenter", "dragover"].forEach((evtName) => {
+      uploadDropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        if (selectedImages.length < MAX_REPORT_IMAGES) {
+          uploadDropzone.classList.add("dragover");
+        }
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evtName) => {
+      uploadDropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        uploadDropzone.classList.remove("dragover");
+      });
+    });
+
+    uploadDropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        addFilesToSelection(e.dataTransfer.files);
+      }
+    });
+
+    function postReportWithProgress(formData, hasFiles) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "https://hongocnam.id.vn/report-telegram.php", true);
+
+        if (hasFiles && xhr.upload) {
+          uploadProgressWrap.classList.remove("hidden");
+          uploadProgressBar.style.width = "6%";
+
+          xhr.upload.onprogress = (ev) => {
+            if (!ev.lengthComputable) return;
+            const percent = Math.min(95, Math.round((ev.loaded / ev.total) * 100));
+            uploadProgressBar.style.width = `${percent}%`;
+            reportSubmitText.textContent =
+              percent >= 95
+                ? "Đang chuyển ảnh sang Telegram..."
+                : `Đang tải ảnh lên (${percent}%)...`;
+          };
+        }
+
+        xhr.onload = () => {
+          if (hasFiles) {
+            uploadProgressBar.style.width = "100%";
+          }
+          let parsed = null;
+          try {
+            parsed = JSON.parse(xhr.responseText);
+          } catch (_) {
+            parsed = null;
+          }
+          resolve({ status: xhr.status, data: parsed });
+        };
+
+        xhr.onerror = () => {
+          reject(new Error("Lỗi kết nối mạng khi gửi báo lỗi. Vui lòng thử lại."));
+        };
+
+        xhr.ontimeout = () => {
+          reject(new Error("Quá thời gian tải ảnh lên. Vui lòng thử lại hoặc giảm dung lượng ảnh."));
+        };
+
+        xhr.timeout = 100000;
+        xhr.send(formData);
+      });
+    }
+
+    bugReportForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      reportStatusBox.classList.add("hidden");
+
+      const description = document.getElementById("reportDescription").value.trim();
+      if (description.length < 8) {
+        setReportStatus("Vui lòng mô tả lỗi chi tiết hơn (tối thiểu 8 ký tự).", false);
+        return;
+      }
+
+      if (selectedImages.length > MAX_REPORT_IMAGES) {
+        setReportStatus(`Chỉ được đính kèm tối đa ${MAX_REPORT_IMAGES} ảnh.`, false);
+        return;
+      }
+
+      if (getSelectedTotalBytes() > MAX_REPORT_TOTAL_BYTES) {
+        setReportStatus("Tổng dung lượng ảnh vượt quá giới hạn 50 MB.", false);
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("category", document.getElementById("reportCategory").value);
+      formData.append("appVersion", reportVersionInput.value.trim() || currentRelease.version || "Không rõ");
+      formData.append("device", document.getElementById("reportDevice").value.trim());
+      formData.append("contact", document.getElementById("reportContact").value.trim());
+      formData.append("description", description);
+      formData.append("website", document.getElementById("reportHoneypot").value);
+
+      const hasFiles = selectedImages.length > 0;
+      selectedImages.forEach((item) => {
+        formData.append("images[]", item.file, item.file.name);
+      });
+
+      reportSubmitBtn.disabled = true;
+      reportSubmitText.textContent = hasFiles ? "Đang tải ảnh lên (0%)..." : "Đang gửi lên Telegram...";
+
+      try {
+        const { status, data } = await postReportWithProgress(formData, hasFiles);
+        if (status < 200 || status >= 300 || !data || !data.ok) {
+          throw new Error((data && data.message) || `Lỗi máy chủ (${status}).`);
+        }
+
+        setReportStatus(data.message || "Đã gửi báo lỗi thành công tới @ngocnamm_2006!", true);
+        showToast("Đã gửi báo lỗi thành công!");
+        document.getElementById("reportDescription").value = "";
+        clearSelectedImages();
+      } catch (err) {
+        setReportStatus(err.message || "Không thể gửi báo lỗi lúc này. Vui lòng thử lại sau.", false);
+      } finally {
+        reportSubmitBtn.disabled = false;
+        reportSubmitText.textContent = "Gửi báo lỗi lên Telegram";
+        setTimeout(() => {
+          uploadProgressWrap.classList.add("hidden");
+          uploadProgressBar.style.width = "0%";
+        }, 450);
+      }
+    });
+
+    // ==================== ADMIN PANEL (/ad-cp) ====================
+    function populateAdminForm() {
+      document.getElementById("cfgAutoSync").checked = currentConfig.autoSyncGithub !== false;
+      document.getElementById("cfgAppName").value = currentConfig.appName || "";
+      document.getElementById("cfgHeroLine1").value = currentConfig.heroLine1 || "";
+      document.getElementById("cfgHeroLine2").value = currentConfig.heroLine2 || "";
+      document.getElementById("cfgSubtitle").value = currentConfig.subtitle || "";
+      document.getElementById("cfgGithubUrl").value = currentConfig.githubUrl || GITHUB_REPO_URL;
+      document.getElementById("cfgShowcaseImg").value = currentConfig.showcaseImg || "";
+      document.getElementById("cfgShowcaseCaption").value = currentConfig.showcaseCaption || "";
+      document.getElementById("cfgManualApkUrl").value = currentConfig.manualApkUrl || "";
+      document.getElementById("cfgManualVersion").value = currentConfig.manualVersion || "";
+      document.getElementById("cfgManualSize").value = currentConfig.manualSize || "";
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) {
+        showToast("Bạn chưa điền firebaseConfig trong file config.js!", "error");
+        return;
+      }
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showToast("Đăng nhập thành công!");
+      } catch (err) {
+        showToast("Sai email hoặc mật khẩu quản trị!", "error");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (!auth) return;
+      await signOut(auth);
+      showToast("Đã đăng xuất.");
+    });
+
+    document.getElementById("forceSyncBtn").addEventListener("click", () => {
+      syncReleaseWithGithub(true);
+    });
+
+    document.getElementById("adminConfigForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!db) {
+        showToast("Chưa kết nối Firebase! Hãy kiểm tra lại config.js.", "error");
+        return;
+      }
+
+      const updatedConfig = {
+        appName: document.getElementById("cfgAppName").value.trim() || "Việt Hoá Theme",
+        heroLine1: document.getElementById("cfgHeroLine1").value.trim(),
+        heroLine2: document.getElementById("cfgHeroLine2").value.trim(),
+        subtitle: document.getElementById("cfgSubtitle").value.trim(),
+        githubUrl: document.getElementById("cfgGithubUrl").value.trim() || GITHUB_REPO_URL,
+        showcaseImg: document.getElementById("cfgShowcaseImg").value.trim(),
+        showcaseCaption: document.getElementById("cfgShowcaseCaption").value.trim(),
+        autoSyncGithub: document.getElementById("cfgAutoSync").checked,
+        manualApkUrl: document.getElementById("cfgManualApkUrl").value.trim(),
+        manualVersion: document.getElementById("cfgManualVersion").value.trim(),
+        manualSize: document.getElementById("cfgManualSize").value.trim()
+      };
+
+      try {
+        await update(ref(db, "config"), updatedConfig);
+        currentConfig = { ...currentConfig, ...updatedConfig };
+        applyConfigToUI(currentConfig);
+        applyReleaseToUI(currentRelease);
+        showToast("Đã lưu cấu hình lên Firebase!");
+      } catch (err) {
+        showToast("Lỗi lưu Firebase: " + err.message, "error");
+      }
+    });
+
+    if (auth) {
+      onAuthStateChanged(auth, (user) => {
+        const loginCard = document.getElementById("adminLoginCard");
+        const dashboard = document.getElementById("adminDashboard");
+        if (user) {
+          loginCard.classList.add("hidden");
+          dashboard.classList.remove("hidden");
+          document.getElementById("adminUserEmail").textContent = `Tài khoản: ${user.email}`;
+          populateAdminForm();
+        } else {
+          loginCard.classList.remove("hidden");
+          dashboard.classList.add("hidden");
+        }
+      });
+    }
+
+    function renderRoute() {
+      const publicView = document.getElementById("publicView");
+      const adminView = document.getElementById("adminView");
+
+      if (isAdminRoute()) {
+        publicView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+      } else {
+        adminView.classList.add("hidden");
+        publicView.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("popstate", renderRoute);
+    window.addEventListener("hashchange", renderRoute);
+
+    renderRoute();
+    setupScrollAnimations();
+    loadInitialData();
+  </script>
+</body>
+</html>
