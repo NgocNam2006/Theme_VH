@@ -78,8 +78,6 @@ Tích hợp đầy đủ cơ chế chống trễ thông báo FCM qua **Shizuku /
 - **Việt Hoá Theme** là dự án độc lập do **Tsuka @ 2026** phát triển, không trực thuộc hay liên kết chính thức với Xiaomi Inc.
 - Toàn bộ tài nguyên chủ đề gốc thuộc quyền sở hữu của tác giả gốc; ứng dụng chỉ cung cấp công cụ chuyển ngữ và tuỳ biến hiển thị cho mục đích cá nhân.
 - Việc sử dụng quyền Shizuku / Root để tuỳ chỉnh hệ thống là hoàn toàn tự nguyện; người dùng nên sao lưu dữ liệu quan trọng trước khi thực hiện.
-- Xem đầy đủ: [Chính sách bảo mật](docs/PRIVACY_POLICY.md) • [Miễn trừ trách nhiệm pháp lý](docs/DISCLAIMER.md)
-
 
 ---
 
