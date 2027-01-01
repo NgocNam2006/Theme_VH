@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách Bảo mật — Việt Hoá Theme</title>
+  <meta name="description" content="Chính sách bảo mật dữ liệu của ứng dụng Việt Hoá Theme (HyperOS)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #d8ff3e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, rgba(216, 255, 62, 0.06), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .back:hover { border-color: var(--accent); text-decoration: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+    h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    p, li {
+      font-size: 0.94rem;
+      color: #e4e4e7;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="./">← Trang chủ</a>
+      <div style="font-size: 0.88rem; color: var(--muted);"><a href="disclaimer.html">Miễn trừ trách nhiệm</a></div>
+    </div>
+    <article class="card">
+      <h1>Chính sách Bảo mật</h1>
+      <div class="meta">Cập nhật lần cuối: 01/01/2027 • Ứng dụng: <code>com.hyperthemevn</code> • Nhà phát triển: Hồ Ngọc Nam (Tsuka @ 2026)</div>
+      
+<p>Chính sách này mô tả cách ứng dụng <strong>Việt Hoá Theme</strong> thu thập, sử dụng, lưu trữ và bảo vệ thông tin khi bạn cài đặt và sử dụng ứng dụng.</p>
+<h2>1. Dữ liệu chúng tôi thu thập</h2>
+<p>Ứng dụng <strong>không chứa quảng cáo</strong> và <strong>không bán dữ liệu người dùng</strong>. Các nhóm dữ liệu có thể được xử lý gồm:</p>
+<h3>a. Thông tin tài khoản (chỉ khi bạn đăng ký / đăng nhập)</h3>
+<ul>
+  <li>Họ tên hiển thị, tên người dùng (<code>username</code>), địa chỉ email.</li>
+  <li>Mã OTP xác thực email (được băm bằng HMAC trước khi lưu trữ, tự động hết hạn).</li>
+  <li>Mật khẩu được quản lý trực tiếp bởi <strong>Firebase Authentication</strong>; ứng dụng không bao giờ lưu mật khẩu dạng văn bản thuần.</li>
+</ul>
+<h3>b. Thông tin gói dịch vụ &amp; giới thiệu</h3>
+<ul>
+  <li>Trạng thái kích hoạt gói PRO, thời hạn sử dụng, mã kích hoạt (Key PRO) đã dùng.</li>
+  <li>Mã giới thiệu, số lượt giới thiệu và số tiền thưởng dự kiến.</li>
+  <li>Khi bạn chủ động tạo đơn nâng cấp tự động qua <strong>VietQR (SePay)</strong>: mã đơn hàng, số tiền, ngân hàng và trạng thái giao dịch nhằm đối chiếu và kích hoạt gói PRO tự động.</li>
+</ul>
+<h3>c. Dữ liệu xử lý cục bộ trên thiết bị</h3>
+<ul>
+  <li>Ảnh nền <strong>Thiết bị của tôi</strong>, tệp chủ đề <code>.mtz</code> / <code>.bak</code> bạn tự chọn hoặc xuất ra máy, cấu hình cá nhân và nhật ký chẩn đoán cục bộ chỉ được lưu trên thiết bị của bạn.</li>
+  <li>Ứng dụng <strong>không tự động tải lên</strong> tệp chủ đề, ảnh cá nhân, danh bạ, tin nhắn hay nội dung thông báo cá nhân của bạn.</li>
+</ul>
+<h2>2. Cách chúng tôi sử dụng quyền Shizuku / Root</h2>
+<p>Ứng dụng chỉ yêu cầu quyền <strong>Shizuku</strong> hoặc <strong>Root</strong> khi bạn chủ động kết nối và kích hoạt tính năng tương ứng:</p>
+<ul>
+  <li>Đọc/đổi cấu hình ngôn ngữ hiển thị (<code>system_locales</code>).</li>
+  <li>Nạp gói Việt hoá hoặc chủ đề vào Theme Store cục bộ (Slot Swap) hoặc ghi trực tiếp hệ thống (chỉ khi có Root).</li>
+  <li>Cấu hình chống reset chủ đề và tối ưu nhận thông báo FCM (<code>MILLET_NO_RESTRICT_APP</code>, Greezer, Autostart AppOps, Doze whitelist).</li>
+</ul>
+<h2>3. Dịch vụ bên thứ ba</h2>
+<ul>
+  <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> quản lý đăng nhập, cấu hình ứng dụng và trạng thái gói dịch vụ.</li>
+  <li><strong>GitHub Releases (<code>NgocNam2006/Theme_VH</code>):</strong> kiểm tra cập nhật OTA, tải APK chính thức và danh mục chủ đề.</li>
+  <li><strong>SePay (chỉ khi bạn chọn thanh toán VietQR tự động):</strong> nhận thông báo giao dịch hợp lệ để kích hoạt gói PRO.</li>
+  <li><strong>Dịch vụ dịch trực tuyến:</strong> chỉ gửi chuỗi văn bản giao diện cần chuyển ngữ từ tệp XML, không gửi thông tin cá nhân của bạn.</li>
+</ul>
+<h2>4. Lưu trữ &amp; Bảo mật</h2>
+<ul>
+  <li>Kết nối mạng sử dụng giao thức mã hoá <strong>HTTPS / TLS</strong>.</li>
+  <li>Dữ liệu trên Firestore được kiểm soát truy cập theo từng tài khoản qua <strong>Firestore Security Rules</strong>.</li>
+</ul>
+<h2>5. Quyền của người dùng</h2>
+<ul>
+  <li>Xem và chỉnh sửa hồ sơ (tên hiển thị, username, mật khẩu) ngay trong mục <strong>Cài đặt</strong>.</li>
+  <li>Yêu cầu hỗ trợ <strong>xoá tài khoản</strong> và dữ liệu liên quan qua Zalo <code>0338152548</code>.</li>
+  <li>Gỡ bỏ ứng dụng hoặc thu hồi quyền Shizuku/Root bất kỳ lúc nào trong cài đặt hệ thống.</li>
+</ul>
+<h2>6. Liên hệ</h2>
+<p>Tác giả: <strong>Hồ Ngọc Nam (Tsuka @ 2026)</strong> • Zalo: <a href="https://zalo.me/0338152548" target="_blank" rel="noopener noreferrer">0338152548</a> • Website: <a href="https://hongocnam.id.vn" target="_blank" rel="noopener noreferrer">hongocnam.id.vn</a></p>
+
+    </article>
+    <footer>
+      <span>© 2026 Việt Hoá Theme • Phát triển bởi Tsuka</span>
+      <span>•</span>
+      <a href="./">Trang chủ</a>
+      <span>•</span>
+      <a href="disclaimer.html">Miễn trừ trách nhiệm</a>
+    </footer>
+  </div>
+</body>
+</html>
